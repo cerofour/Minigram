@@ -1,0 +1,114 @@
+---
+description: Tech stack y convenciones de Angular para Minigram (frontend tipo Instagram). Usar al trabajar en componentes, templates o código del proyecto.
+alwaysApply: true
+---
+
+# Code & UI Style Conventions – MiniGram
+
+## Code Style Philosophy
+- Prefer functional and declarative patterns over classical OOP.
+- Avoid classes unless required by the framework (e.g., Angular Components, Services).
+- Favor pure functions and immutable data transformations.
+- Side effects must be isolated and explicit.
+- Code should read top-to-bottom and be easy to reason about.
+
+## TypeScript Style
+- Prefer `const` over `let`.
+- Functions should be small and single-purpose.
+- Avoid deeply nested logic; use early returns.
+- Use arrow functions by default.
+- Avoid inheritance; prefer composition.
+
+## Angular-Specific Style
+- Components should be thin and mostly declarative.
+- Business logic must live in services or signal-based state containers.
+- Prefer signals over Observables for state.
+- Avoid lifecycle hooks unless strictly necessary.
+- Do not store derived state manually; use computed signals.
+
+## Template Style
+- Templates must remain declarative and readable.
+- Avoid inline logic and expressions with side effects.
+- No complex ternaries; extract logic to the component.
+- Prefer new Angular control flow syntax:
+  - `@if`, `@for`, `@switch`
+- Use semantic HTML whenever possible.
+
+## UI Philosophy
+- Minimalist, content-first UI.
+- Avoid visual noise.
+- Clear hierarchy and spacing over decoration.
+- Animations must be subtle and purposeful.
+
+## Color Palette
+- Base background: Dark Gray (near-black, not pure black).
+- Use contrast to guide attention, not color variety.
+- Accent colors must be limited and consistent.
+- Avoid pure white; use soft gray for text.
+
+### Backgrounds
+- bg-base:        #0F1115   // Main app background (dark gray, not pure black)
+- bg-surface:     #151922   // Cards, modals, elevated surfaces
+- bg-surface-alt: #1B2030   // Hovered or secondary surfaces
+
+### Borders & Dividers
+- border-subtle:  #242A3A   // Soft separators and outlines
+- border-strong:  #2E3650   // Emphasized borders (focused states)
+
+### Text
+- text-primary:   #E6E8EE   // Main text
+- text-secondary: #A8AEC0   // Secondary text, captions
+- text-muted:     #6F768A   // Disabled or low-emphasis text
+
+### Accent / Brand
+- accent-primary: #6EE7B7   // Primary action (like, follow, confirm)
+- accent-hover:   #34D399   // Hover / active state
+- accent-soft:    #064E3B   // Subtle backgrounds for accent actions
+
+### Feedback
+- success:        #22C55E
+- warning:        #FACC15
+- error:          #EF4444
+- info:           #38BDF8
+
+### Overlays
+- overlay-dark:   rgba(15, 17, 21, 0.85)
+
+## Typography
+- Primary font: **Geist**
+- Font usage:
+  - Clear size hierarchy (title, subtitle, body, caption).
+  - Avoid more than 3 font sizes per screen.
+- Text should favor readability over density.
+
+## Spacing & Layout
+- Use Tailwind spacing scale consistently.
+- Prefer vertical rhythm over horizontal complexity.
+- Use grid and flex layouts intentionally.
+- Avoid magic numbers; rely on Tailwind tokens.
+
+## Icons
+- Icons must come from Phosphor Icons.
+- Icons should reinforce meaning, not decorate.
+- Avoid mixing icon styles or weights unnecessarily.
+- Icon size and stroke should be consistent across the app.
+
+## Accessibility
+- Ensure sufficient color contrast.
+- Interactive elements must have clear hover and focus states.
+- Click targets must be large enough for touch.
+- Never rely solely on color to convey information.
+
+## Responsiveness
+- Mobile-first design.
+- UI must scale gracefully from small to large screens.
+- Avoid desktop-only assumptions.
+
+## Forbidden
+- Overly complex UI components.
+- Visual clutter.
+- Inconsistent spacing or typography.
+- Mixing multiple design styles.
+
+## Goal
+Deliver a clean, modern, and calm social media UI that feels fast, focused, and intentional.

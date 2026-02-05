@@ -1,0 +1,104 @@
+---
+description: Tech stack y convenciones de Angular para Minigram (frontend tipo Instagram). Usar al trabajar en componentes, templates o código del proyecto.
+alwaysApply: true
+---
+
+# Project Stack Rules – MiniGram Frontend
+
+## General
+- The project is a frontend application built with Angular v20 and TypeScript.
+- Code must prioritize:
+  1. Performance
+  2. Readability & maintainability
+  3. Scalability without overengineering
+- Avoid unnecessary abstractions and boilerplate.
+- Prefer simple, explicit code over clever solutions.
+
+## Language & Style
+- All code must be written in TypeScript.
+- Use strict typing at all times (`noImplicitAny`, `strictNullChecks` mindset).
+- Avoid `any`. Use `unknown` only when justified.
+- Prefer interfaces for DTOs and types for unions.
+
+## Angular Architecture
+- Use Standalone Components ONLY (no NgModules).
+- Follow a feature-based folder structure:
+  - `features/` → feature domains (posts, profile, auth, feed, etc.)
+  - `shared/` → reusable components, pipes, directives, utils
+  - `core/` → services, interceptors, guards, global config
+- Components must be:
+  - Presentational by default
+  - Thin (logic delegated to services or signals)
+- Services must handle:
+  - API communication
+  - State coordination
+  - Business logic (when applicable)
+
+## State Management
+- Prefer Angular Signals for local and shared state.
+- Avoid external state managers unless strictly necessary.
+- Use computed signals for derived state.
+- Avoid side effects inside components; encapsulate them in services.
+
+## HTTP & API
+- All API calls must go through dedicated services.
+- Never call HttpClient directly from components.
+- Use typed DTOs for request and response models.
+- Handle loading and error states explicitly.
+
+## UI & Styling (TailwindCSS)
+- TailwindCSS is the ONLY styling solution.
+- No custom CSS files unless strictly necessary.
+- Prefer utility classes over extracted styles.
+- Use responsive-first design (`sm`, `md`, `lg`, `xl`).
+- Avoid inline styles.
+
+## Icons
+- Use Phosphor Icons exclusively.
+- Import icons explicitly; do not use icon fonts.
+- Icons should be treated as UI components, not static assets.
+
+## Templates
+- Templates must remain declarative.
+- Avoid complex logic in HTML.
+- No function calls inside templates unless memoized or trivial.
+- Prefer `@if`, `@for`, `@switch` syntax over legacy directives.
+
+## Performance
+- Use `ChangeDetectionStrategy.OnPush` by default.
+- Track lists with `trackBy`.
+- Lazy-load feature routes.
+- Avoid unnecessary subscriptions; prefer signals and async pipe.
+
+## Error Handling
+- Errors must be user-friendly and consistent.
+- Avoid `console.log` in production code.
+- Centralize error mapping when possible.
+
+## Testing
+- Write unit tests for:
+  - Services with logic
+  - Critical UI components
+- Prefer Jest-style testing patterns.
+- Avoid testing implementation details.
+
+## Code Generation Rules
+- Do not generate unused files.
+- Do not scaffold entire features unless requested.
+- When in doubt, generate the minimal viable solution.
+
+## Naming Conventions
+- Components: `feature-name.component.ts`
+- Services: `feature-name.service.ts`
+- Signals: camelCase with semantic meaning
+- Observables (if any): `$` suffix
+
+## Forbidden
+- NgModules
+- any type
+- Global mutable state
+- CSS frameworks other than Tailwind
+- Overengineering patterns (Facade, Repository, etc. unless justified)
+
+## Goal
+Build a clean, fast, and maintainable Angular frontend for MiniGram with a modern, pragmatic approach.
