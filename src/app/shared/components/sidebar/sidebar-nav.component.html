@@ -1,0 +1,39 @@
+<aside
+  class="flex flex-col items-center justify-between bg-surface-alt border-r border-border-subtle min-h-screen py-6"
+>
+  <nav class="flex flex-col items-center gap-6">
+    @for (item of items; track item.id) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="text-primary"
+        class="flex flex-col items-center gap-1 text-sm transition-colors"
+        [ngClass]="{
+          'text-primary': isActive(item.route),
+          'text-muted': !isActive(item.route)
+        }"
+      >
+        <div
+          class="flex items-center justify-center w-10 h-10 rounded-full hover:text-accent-hover"
+          [ngClass]="{
+            'bg-surface': isActive(item.route),
+            'bg-transparent': !isActive(item.route)
+          }"
+        >
+          <app-ph-icon [name]="item.icon" [size]="22" />
+        </div>
+      </a>
+    }
+  </nav>
+
+  <button
+    type="button"
+    (click)="signOut()"
+    class="flex flex-col items-center gap-1 text-sm hover:text-error/90 transition-colors cursor-pointer"
+    title="Logout"
+  >
+    <div class="flex items-center justify-center w-10 h-10 rounded-full">
+      <app-ph-icon name="sign-out" [size]="22" />
+    </div>
+  </button>
+</aside>
+

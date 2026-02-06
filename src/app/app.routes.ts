@@ -12,4 +12,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/feed/feed.component').then((m) => m.FeedComponent),
   },
+  {
+    path: 'me',
+    loadComponent: () =>
+      import('./features/profile/profile-placeholder.component').then(
+        (m) => m.ProfilePlaceholderComponent,
+      ),
+  },
 ];

@@ -1,28 +1,58 @@
 @import "tailwindcss";
 
+/* @theme {
+  /* /* Backgrounds */
+  /* --color-base: #0f1115;
+  /* --color-surface: #151922;
+  /* --color-surface-alt: #1b2030;
+  /* /* Borders */
+  /* --color-border-subtle: #242a3a;
+  /* --color-border-strong: #2e3650;
+  /* /* Text */
+  /* --color-primary: #e6e8ee;
+  /* --color-secondary: #a8aec0;
+  /* --color-muted: #6f768a;
+  /* /* Accent / Brand */
+  /* --color-accent: #6ee7b7;
+  /* --color-accent-hover: #34d399;
+  /* --color-accent-soft: #064e3b;
+  /* /* Feedback */
+  /* --color-success: #22c55e;
+  /* --color-warning: #facc15;
+  /* --color-error: #ef4444;
+  /* --color-info: #38bdf8;
+  /* /* Overlay */
+  /* --color-overlay-dark: rgba(15, 17, 21, 0.85);
+/* } */
+
 @theme {
   /* Backgrounds */
-  --color-base: #0f1115;
-  --color-surface: #151922;
-  --color-surface-alt: #1b2030;
+  --color-base: #F7F8FA;          /* Main app background */
+  --color-surface: #FFFFFF;      /* Cards, modals */
+  --color-surface-alt: #F1F3F7;  /* Secondary / hovered surfaces */
+
   /* Borders */
-  --color-border-subtle: #242a3a;
-  --color-border-strong: #2e3650;
+  --color-border-subtle: #E2E5EC;
+  --color-border-strong: #CBD2E1;
+
   /* Text */
-  --color-primary: #e6e8ee;
-  --color-secondary: #a8aec0;
-  --color-muted: #6f768a;
+  --color-primary: #1C1F26;       /* Main text */
+  --color-secondary: #4A5163;     /* Secondary text */
+  --color-muted: #8A90A2;         /* Muted / disabled text */
+
   /* Accent / Brand */
-  --color-accent: #6ee7b7;
-  --color-accent-hover: #34d399;
-  --color-accent-soft: #064e3b;
+  --color-accent: #10B981;        /* Slightly deeper for light bg */
+  --color-accent-hover: #059669;
+  --color-accent-soft: #ECFDF5;   /* Soft accent background */
+
   /* Feedback */
-  --color-success: #22c55e;
-  --color-warning: #facc15;
-  --color-error: #ef4444;
-  --color-info: #38bdf8;
+  --color-success: #16A34A;
+  --color-warning: #EAB308;
+  --color-error: #DC2626;
+  --color-info: #0284C7;
+
   /* Overlay */
-  --color-overlay-dark: rgba(15, 17, 21, 0.85);
+  --color-overlay-dark: rgba(28, 31, 38, 0.35);
 }
 
 body {
